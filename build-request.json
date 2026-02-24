@@ -1,0 +1,169 @@
+{
+  "kind": "build_request",
+  "title": "Build 3D survival game with multiplayer lobby and strategic NPCs",
+  "projectName": "Survival Frontier",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a 3D open-world environment with seamless free-roaming terrain using Three.js and React Three Fiber, featuring varied biomes (forest, plains, mountains) with procedurally generated or hand-crafted landscape",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-10"
+        ],
+        "quotes": [
+          "3D open-world environment with seamless free-roaming terrain using Three.js",
+          "Seamless free-roaming terrain"
+        ]
+      },
+      "acceptanceCriteria": [
+        "3D terrain renders smoothly in browser using Three.js/React Three Fiber",
+        "Player can move freely across the terrain without loading screens or zone transitions",
+        "Terrain includes at least 3 distinct biomes with different visual characteristics",
+        "Performance remains smooth (30+ FPS) on modern browsers"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement turn-based movement system with action points where players spend points to move, interact, or perform actions, optimized for browser performance without real-time physics",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-10"
+        ],
+        "quotes": [
+          "Turn-based/action-point movement system optimized for browser performance"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each player has a pool of action points that regenerate per turn",
+        "Moving across terrain costs action points based on distance and terrain type",
+        "UI clearly displays remaining action points and action costs",
+        "Turn transitions are smooth and don't require page reloads"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build comprehensive survival mechanics system including health bar, hunger meter, inventory management with weight/slot limits, crafting system with recipes, and resource gathering from environmental objects (trees, rocks, plants)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-10"
+        ],
+        "quotes": [
+          "Survival mechanics: health, hunger, inventory, crafting, resource gathering"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Health decreases from damage and regenerates with food/rest",
+        "Hunger meter depletes over time and affects health when empty",
+        "Inventory system supports picking up, dropping, and organizing items",
+        "Crafting interface shows available recipes based on inventory",
+        "Players can gather resources (wood, stone, food) from terrain objects",
+        "Resource nodes respawn or deplete realistically"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create strategic NPC AI system that actively competes for survival by gathering resources, crafting items, avoiding danger, and making tactical decisions to outlast players and other NPCs",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-10"
+        ],
+        "quotes": [
+          "When playing with NPCs, they are more strategic and trying to win",
+          "Strategic NPCs that actively compete for survival"
+        ]
+      },
+      "acceptanceCriteria": [
+        "NPCs autonomously gather resources during their turns",
+        "NPCs prioritize survival actions (finding food, avoiding threats)",
+        "NPC decision-making considers health, hunger, and available resources",
+        "NPCs craft items when beneficial for survival",
+        "NPCs exhibit different difficulty levels or behavioral strategies"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build multiplayer lobby system where players can browse a list of available game servers showing server name, number of current players, map type, and difficulty, with ability to create new servers or join existing ones",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-6",
+          "msg-10"
+        ],
+        "quotes": [
+          "Players see a lobby of available game servers to join",
+          "Multiplayer lobby system to browse and join available game servers"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Lobby displays list of active game servers with metadata (name, player count, status)",
+        "Players can create new game servers with custom settings",
+        "Players can join existing servers with available slots",
+        "Lobby updates in real-time as servers are created/filled",
+        "Server list includes filters or sorting options"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement Internet Identity authentication system for player accounts, ensuring each player has a persistent identity across sessions and game servers",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-10"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Players can authenticate using Internet Identity",
+        "Player identity persists across browser sessions",
+        "Authentication state integrates with game lobby and server join flow",
+        "Unauthenticated users cannot join or create game servers"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Design UI with a dark, earthy survival theme using forest greens, stone grays, and warm amber accents, with rugged typography and weathered UI elements that evoke wilderness survival aesthetics",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1",
+          "msg-10"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color palette reflects natural survival theme (greens, browns, grays, amber)",
+        "Typography is bold and readable, evoking rugged survival context",
+        "UI elements (buttons, panels, HUD) have consistent weathered/textured styling",
+        "Overall aesthetic reinforces the survival game genre"
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not use real-time WebSockets or Socket.io for multiplayer communication",
+    "Do not implement real-time FPS mechanics or physics-based shooting",
+    "Keep 3D rendering optimized for browser performance (target 30+ FPS)",
+    "Use turn-based or action-point system instead of real-time movement",
+    "All game state must be managed through Motoko backend"
+  ],
+  "nonGoals": [
+    "Real-time first-person shooter mechanics",
+    "Voice chat or text chat between players",
+    "Mobile app versions (browser-only)",
+    "Advanced physics simulations or collision detection beyond basic terrain interaction",
+    "Procedural terrain generation algorithms (hand-crafted or simple procedural is sufficient)"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Survival game hero banner showing misty forest landscape at dawn with weathered UI overlay (hero-banner.dim_1200x400.png)",
+      "Crafting icon set showing wooden axe, stone pickaxe, and campfire in pixel art style (crafting-icons.dim_256x256.png)",
+      "Resource node icons: tree, rock, berry bush in flat minimalist style (resource-icons.dim_192x192.png)"
+    ],
+    "edits": []
+  }
+}

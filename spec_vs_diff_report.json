@@ -1,0 +1,76 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-22T21:40:47.767Z",
+  "summary": "The implementation covers core authentication, lobby, and basic game UI, but many critical gameplay mechanics are missing or incomplete. The 3D terrain with biomes is present, but turn-based action points, survival mechanics (health/hunger), crafting, resource gathering, and NPC AI are either stubbed or absent from backend integration.",
+  "missing_requirements": [
+    {
+      "id": "REQ-2",
+      "requirement": "Implement turn-based movement system with action points where players spend points to move, interact, or perform actions",
+      "reason": "Action points are managed only in frontend state (useActionPoints.ts) with no backend integration. No evidence of movement costs based on terrain type or distance. TurnManager.tsx simulates turn processing locally without backend validation.",
+      "evidence": [
+        "frontend/src/hooks/useActionPoints.ts",
+        "frontend/src/components/game/TurnManager.tsx"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "requirement": "Build comprehensive survival mechanics system including health bar, hunger meter, inventory management with weight/slot limits, crafting system with recipes, and resource gathering from environmental objects",
+      "reason": "Health and hunger are displayed in SurvivalHUD.tsx using useSurvivalStats hook (not in diff), but no backend persistence or game logic for depletion/regeneration. Crafting panel shows hardcoded recipes without backend recipe validation. ResourceNode3D handles gathering client-side only with setTimeout respawn, no backend state management. Inventory has no weight/slot enforcement.",
+      "evidence": [
+        "frontend/src/components/game/SurvivalHUD.tsx",
+        "frontend/src/components/game/CraftingPanel.tsx",
+        "frontend/src/components/game/ResourceNode3D.tsx",
+        "frontend/src/components/game/InventoryPanel.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Create strategic NPC AI system that actively competes for survival by gathering resources, crafting items, avoiding danger, and making tactical decisions",
+      "reason": "No NPC implementation found in any file. Backend has PlayerProfile structures but no NPC types, AI decision logic, or autonomous turn processing.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.85,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/auth/AuthGuard.tsx",
+    "frontend/src/components/auth/LoginButton.tsx",
+    "frontend/src/components/auth/ProfileSetupModal.tsx",
+    "frontend/src/components/game/ActionPointsHUD.tsx",
+    "frontend/src/components/game/BiomeGenerator.ts",
+    "frontend/src/components/game/Camera3D.tsx",
+    "frontend/src/components/game/CraftingPanel.tsx",
+    "frontend/src/components/game/InventoryPanel.tsx",
+    "frontend/src/components/game/ResourceNode3D.tsx",
+    "frontend/src/components/game/SurvivalHUD.tsx",
+    "frontend/src/components/game/Terrain3D.tsx",
+    "frontend/src/components/game/TurnManager.tsx",
+    "frontend/src/components/layout/GameLayout.tsx",
+    "frontend/src/components/lobby/CreateServerModal.tsx",
+    "frontend/src/components/lobby/GameServerLobby.tsx",
+    "frontend/src/components/lobby/ServerFilters.tsx",
+    "frontend/src/components/lobby/ServerListItem.tsx",
+    "frontend/src/hooks/useActionPoints.ts",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useInventory.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useSurvivalStats.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/GamePage.tsx",
+    "frontend/src/pages/LobbyPage.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

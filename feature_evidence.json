@@ -1,0 +1,135 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-3d-open-world-environment-with-seamless-free-roaming-terrain-using-three-js-and-react-three-fiber-featuring-varied-biomes-forest-plains-mountains-with-procedurally-generated-or-hand-crafted-landscape",
+      "featureTitle": "Create a 3D open-world environment with seamless free-roaming terrain using Three.js and React Three Fiber, featuring varied biomes (forest, plains, mountains) with procedurally generated or hand-crafted landscape",
+      "files": [
+        "frontend/src/components/game/BiomeGenerator.ts",
+        "frontend/src/components/game/Camera3D.tsx",
+        "frontend/src/components/game/Terrain3D.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-turn-based-movement-system-with-action-points-where-players-spend-points-to-move-interact-or-perform-actions-optimized-for-browser-performance-without-real-time-physics",
+      "featureTitle": "Implement turn-based movement system with action points where players spend points to move, interact, or perform actions, optimized for browser performance without real-time physics",
+      "files": [
+        "frontend/src/components/game/ActionPointsHUD.tsx",
+        "frontend/src/components/game/TurnManager.tsx",
+        "frontend/src/hooks/useActionPoints.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-comprehensive-survival-mechanics-system-including-health-bar-hunger-meter-inventory-management-with-weight-slot-limits-crafting-system-with-recipes-and-resource-gathering-from-environmental-objects-trees-rocks-plants",
+      "featureTitle": "Build comprehensive survival mechanics system including health bar, hunger meter, inventory management with weight/slot limits, crafting system with recipes, and resource gathering from environmental objects (trees, rocks, plants)",
+      "files": [
+        "frontend/src/components/game/CraftingPanel.tsx",
+        "frontend/src/components/game/InventoryPanel.tsx",
+        "frontend/src/components/game/ResourceNode3D.tsx",
+        "frontend/src/components/game/SurvivalHUD.tsx",
+        "frontend/src/hooks/useInventory.ts",
+        "frontend/src/hooks/useSurvivalStats.ts"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-multiplayer-lobby-system-where-players-can-browse-a-list-of-available-game-servers-showing-server-name-number-of-current-players-map-type-and-difficulty-with-ability-to-create-new-servers-or-join-existing-ones",
+      "featureTitle": "Build multiplayer lobby system where players can browse a list of available game servers showing server name, number of current players, map type, and difficulty, with ability to create new servers or join existing ones",
+      "files": [
+        "frontend/src/components/lobby/CreateServerModal.tsx",
+        "frontend/src/components/lobby/GameServerLobby.tsx",
+        "frontend/src/components/lobby/ServerFilters.tsx",
+        "frontend/src/components/lobby/ServerListItem.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-internet-identity-authentication-system-for-player-accounts-ensuring-each-player-has-a-persistent-identity-across-sessions-and-game-servers",
+      "featureTitle": "Implement Internet Identity authentication system for player accounts, ensuring each player has a persistent identity across sessions and game servers",
+      "files": [
+        "frontend/src/components/auth/AuthGuard.tsx",
+        "frontend/src/components/auth/LoginButton.tsx",
+        "frontend/src/components/auth/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-ui-with-a-dark-earthy-survival-theme-using-forest-greens-stone-grays-and-warm-amber-accents-with-rugged-typography-and-weathered-ui-elements-that-evoke-wilderness-survival-aesthetics",
+      "featureTitle": "Design UI with a dark, earthy survival theme using forest greens, stone grays, and warm amber accents, with rugged typography and weathered UI elements that evoke wilderness survival aesthetics",
+      "files": [
+        "frontend/src/components/layout/GameLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

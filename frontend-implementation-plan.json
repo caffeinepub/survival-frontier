@@ -1,0 +1,207 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend Implementation for 3D Survival Game with Multiplayer Lobby",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create 3D open-world environment with Three.js and React Three Fiber featuring varied biomes",
+      "acceptanceCriteria": [
+        "3D terrain renders smoothly in browser using Three.js/React Three Fiber",
+        "Player can move freely across the terrain without loading screens or zone transitions",
+        "Terrain includes at least 3 distinct biomes with different visual characteristics",
+        "Performance remains smooth (30+ FPS) on modern browsers"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/Terrain3D.tsx",
+          "operation": "create",
+          "description": "Create a 3D game terrain component using React Three Fiber that renders an open-world environment with three distinct biomes (forest, plains, mountains). Use <Canvas> from @react-three/fiber with a mesh terrain that supports seamless free-roaming. Implement biome transitions using texture blending and varied geometry. Optimize for browser performance targeting 30+ FPS by using LOD (level of detail) techniques and efficient geometry management."
+        },
+        {
+          "path": "frontend/src/components/game/BiomeGenerator.ts",
+          "operation": "create",
+          "description": "Create a TypeScript utility that generates biome data for the 3D terrain. Define biome types (forest, plains, mountains) with distinct visual properties (colors, textures, vegetation density). Provide functions to determine biome type based on terrain coordinates and return biome-specific rendering parameters. This is a frontend-only file for 3D game rendering logic."
+        },
+        {
+          "path": "frontend/src/components/game/Camera3D.tsx",
+          "operation": "create",
+          "description": "Create a camera controller component for the 3D environment using React Three Fiber's PerspectiveCamera and OrbitControls (or custom controls). Enable free-roaming camera movement that follows the player character smoothly across the terrain without zone transitions or loading screens."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement turn-based movement system with action points for browser-optimized gameplay",
+      "acceptanceCriteria": [
+        "Each player has a pool of action points that regenerate per turn",
+        "Moving across terrain costs action points based on distance and terrain type",
+        "UI clearly displays remaining action points and action costs",
+        "Turn transitions are smooth and don't require page reloads"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/ActionPointsHUD.tsx",
+          "operation": "create",
+          "description": "Create a HUD component that displays the player's current action points pool and action costs. Show remaining points prominently with visual feedback (progress bar or numeric counter). Display cost estimates when hovering over movement or action targets. Use the dark, earthy survival theme with forest greens and amber accents."
+        },
+        {
+          "path": "frontend/src/hooks/useActionPoints.ts",
+          "operation": "create",
+          "description": "Create a React hook that manages action points state on the frontend. Track current action points, maximum points, and provide functions to calculate movement costs based on distance and terrain type. Handle point spending and regeneration per turn. This hook coordinates with backend game state but manages local UI state for responsiveness."
+        },
+        {
+          "path": "frontend/src/components/game/TurnManager.tsx",
+          "operation": "create",
+          "description": "Create a turn management component that coordinates turn-based gameplay flow. Display turn indicators, handle turn transitions smoothly without page reloads, and trigger action point regeneration. Fetch updated game state from backend after each turn completes. Provide visual feedback during turn processing."
+        },
+        {
+          "path": "frontend/src/components/game/MovementController.tsx",
+          "operation": "create",
+          "description": "Create a movement controller component that handles player movement in the 3D environment using the turn-based action point system. Allow players to select movement targets on the terrain, calculate action point costs before movement, and execute moves by spending points. Integrate with useActionPoints hook and update player position in the 3D scene."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build comprehensive survival mechanics UI including health, hunger, inventory, and crafting systems",
+      "acceptanceCriteria": [
+        "Health decreases from damage and regenerates with food/rest",
+        "Hunger meter depletes over time and affects health when empty",
+        "Inventory system supports picking up, dropping, and organizing items",
+        "Crafting interface shows available recipes based on inventory",
+        "Players can gather resources (wood, stone, food) from terrain objects",
+        "Resource nodes respawn or deplete realistically"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/game/SurvivalHUD.tsx",
+          "operation": "create",
+          "description": "Create a comprehensive HUD component that displays health bar and hunger meter using the dark, earthy survival theme. Show health as a bar with forest green color that changes to amber/red when low. Display hunger meter that depletes over time with visual warnings. Position HUD elements in corners or edges for non-intrusive gameplay visibility."
+        },
+        {
+          "path": "frontend/src/components/game/InventoryPanel.tsx",
+          "operation": "create",
+          "description": "Create an inventory management panel component with grid-based item slots. Support drag-and-drop for organizing items, display item icons and quantities, show weight/slot limits, and provide drop/discard functionality. Use weathered UI styling with stone gray backgrounds and amber highlights. Reference the generated resource icons at frontend/public/assets/generated/resource-icons.dim_192x192.png for item display."
+        },
+        {
+          "path": "frontend/src/components/game/CraftingPanel.tsx",
+          "operation": "create",
+          "description": "Create a crafting interface component that displays available recipes based on current inventory contents. Show recipe requirements, ingredient availability, and craft buttons. Fetch recipes from backend and call craftItem backend function when crafting. Use the generated crafting icons at frontend/public/assets/generated/crafting-icons.dim_256x256.png to display craftable items (wooden axe, stone pickaxe, campfire). Apply rugged survival theme styling."
+        },
+        {
+          "path": "frontend/src/components/game/ResourceNode3D.tsx",
+          "operation": "create",
+          "description": "Create 3D resource node components (trees, rocks, plants) that players can interact with to gather resources. Render nodes in the 3D terrain scene using React Three Fiber. Handle click/interaction events to trigger resource gathering, update node visual state (depleted/respawned), and add gathered items to player inventory. Use the generated resource icons at frontend/public/assets/generated/resource-icons.dim_192x192.png as reference for node appearance."
+        },
+        {
+          "path": "frontend/src/hooks/useSurvivalStats.ts",
+          "operation": "create",
+          "description": "Create a React hook that manages survival stats (health, hunger) on the frontend. Track current health and hunger values, handle depletion/regeneration logic, and sync with backend game state. Provide functions to update stats based on player actions (eating food, taking damage). Trigger visual feedback in SurvivalHUD when stats change critically."
+        },
+        {
+          "path": "frontend/src/hooks/useInventory.ts",
+          "operation": "create",
+          "description": "Create a React hook that manages player inventory state on the frontend. Track items, quantities, weight/slot usage, and provide functions to add, remove, and organize items. Sync inventory changes with backend game state and handle crafting material availability checks for the CraftingPanel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build multiplayer lobby system for browsing and joining game servers",
+      "acceptanceCriteria": [
+        "Lobby displays list of active game servers with metadata (name, player count, status)",
+        "Players can create new game servers with custom settings",
+        "Players can join existing servers with available slots",
+        "Lobby updates in real-time as servers are created/filled",
+        "Server list includes filters or sorting options"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/lobby/GameServerLobby.tsx",
+          "operation": "create",
+          "description": "Create the main lobby component that displays the list of active game servers fetched from backend using fetchActiveGameServers. Show server metadata including name, player count, map type, difficulty, and availability. Use the authorization component to ensure only authenticated users can access the lobby. Apply dark, earthy survival theme styling with stone gray panels and amber accents. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/lobby/ServerListItem.tsx",
+          "operation": "create",
+          "description": "Create a server list item component that displays individual game server information in the lobby. Show server name, current player count vs max players, map type, difficulty level, and join button. Disable join button when server is full. Use weathered UI styling with rugged typography."
+        },
+        {
+          "path": "frontend/src/components/lobby/CreateServerModal.tsx",
+          "operation": "create",
+          "description": "Create a modal component for creating new game servers. Provide form inputs for server name, difficulty selection, and map type selection. Call createGameServer backend function with user inputs and the authenticated player's principal. Close modal and refresh lobby list on successful creation. Use shadcn/ui modal component with survival theme styling."
+        },
+        {
+          "path": "frontend/src/hooks/useGameServers.ts",
+          "operation": "create",
+          "description": "Create a React hook that fetches and manages the list of active game servers using fetchActiveGameServers backend function. Use React Query for caching and real-time updates. Provide functions to create servers and join servers. Handle loading and error states for lobby UI consumption."
+        },
+        {
+          "path": "frontend/src/components/lobby/ServerFilters.tsx",
+          "operation": "create",
+          "description": "Create a filters component for the server lobby that allows players to filter and sort the server list by difficulty, map type, player count, or availability. Implement client-side filtering on the fetched server list data. Use dropdown/checkbox controls styled with the survival theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement Internet Identity authentication with persistent player accounts",
+      "acceptanceCriteria": [
+        "Players can authenticate using Internet Identity",
+        "Player identity persists across browser sessions",
+        "Authentication state integrates with game lobby and server join flow",
+        "Unauthenticated users cannot join or create game servers"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create a login/logout button component using the authorization component's useInternetIdentity hook. Handle login and logout flows with proper state management. On logout, clear all cached application data including user profile using queryClient.clear(). Style the button with the survival theme using amber accents for the login state. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create a profile setup modal that appears when a user logs in for the first time without an existing profile. Use the authorization component's getCallerUserProfile to check if profile exists and saveCallerUserProfile to save the new profile. Ask for player name and any other required metadata. Use proper loading state checks to prevent modal flash. Apply survival theme styling with rugged typography. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/auth/AuthGuard.tsx",
+          "operation": "create",
+          "description": "Create an authentication guard component using the authorization component that wraps protected routes/components. Check if user is authenticated using useInternetIdentity hook. If not authenticated, redirect to login or show access denied screen. Ensure lobby and game server features are only accessible to authenticated users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUserProfile.ts",
+          "operation": "create",
+          "description": "Create a React hook that manages user profile using the authorization component's getCallerUserProfile and saveCallerUserProfile backend functions. Use React Query to cache profile data. Provide proper loading states to prevent profile setup modal flash. Handle profile creation and updates. Clear profile on logout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Design UI with dark, earthy survival theme using forest greens, stone grays, and warm amber accents",
+      "acceptanceCriteria": [
+        "Color palette reflects natural survival theme (greens, browns, grays, amber)",
+        "Typography is bold and readable, evoking rugged survival context",
+        "UI elements (buttons, panels, HUD) have consistent weathered/textured styling",
+        "Overall aesthetic reinforces the survival game genre"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles to implement the dark, earthy survival theme. Define CSS custom properties for the color palette: forest greens (primary), stone grays (backgrounds/panels), warm amber (accents/highlights), and earthy browns. Add global typography rules using bold, rugged fonts. Apply weathered/textured effects to base UI elements. Ensure all colors support the survival game aesthetic throughout the application."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind configuration to include the survival theme color palette. Add custom colors for forest greens, stone grays, amber accents, and earthy browns. Configure typography with bold, readable font families suitable for rugged survival aesthetics. Add custom utility classes for weathered UI effects if needed."
+        },
+        {
+          "path": "frontend/src/components/layout/GameLayout.tsx",
+          "operation": "create",
+          "description": "Create a layout component that wraps the main game interface and applies the survival theme styling consistently. Include the hero banner image at frontend/public/assets/generated/hero-banner.dim_1200x400.png as a background or header element showing the misty forest landscape at dawn with weathered UI overlay. Provide slots for HUD elements, panels, and 3D canvas. Use stone gray backgrounds with amber highlights for UI panels."
+        }
+      ]
+    }
+  ]
+}
